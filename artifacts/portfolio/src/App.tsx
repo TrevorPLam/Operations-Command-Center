@@ -96,146 +96,106 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={DashboardPage} />
-      <Route path="/capabilities">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <CapabilitiesPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/capabilities/:slug">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <CapabilityDetailPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/cases">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <CasesPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/cases/:slug">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <CaseDetailPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/connect">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <ConnectPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/lab">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <LabPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/lab/learning-log">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <LearningLogPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/lab/learning-log/:slug">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <LearningLogDetailPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/lab/projects">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <ProjectsPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/lab/projects/:slug">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <ProjectDetailPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/lab/tech-stack">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <TechStackPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/resources">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <ResourcesPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/resources/playbooks">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <PlaybooksPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/resources/playbooks/:slug">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <PlaybookDetailPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/resources/templates">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <TemplatesPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/resources/templates/:slug">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <TemplateDetailPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/resources/skills-matrix">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <SkillsMatrixPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/search">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <SearchPage />
-          </Suspense>
-        )}
-      </Route>
-      <Route path="/archive">
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <ArchivePage />
-          </Suspense>
-        )}
-      </Route>
-      <Route>
-        {(params) => (
-          <Suspense fallback={<LoadingFallback />}>
-            <NotFoundPage />
-          </Suspense>
-        )}
-      </Route>
+      <Route path="/capabilities" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <CapabilitiesPage />
+        </Suspense>
+      )} />
+      <Route path="/capabilities/:slug" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <CapabilityDetailPage />
+        </Suspense>
+      )} />
+      <Route path="/cases" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <CasesPage />
+        </Suspense>
+      )} />
+      <Route path="/cases/:slug" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <CaseDetailPage />
+        </Suspense>
+      )} />
+      <Route path="/connect" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <ConnectPage />
+        </Suspense>
+      )} />
+      <Route path="/lab" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <LabPage />
+        </Suspense>
+      )} />
+      <Route path="/lab/learning-log" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <LearningLogPage />
+        </Suspense>
+      )} />
+      <Route path="/lab/learning-log/:slug" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <LearningLogDetailPage />
+        </Suspense>
+      )} />
+      <Route path="/lab/projects" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <ProjectsPage />
+        </Suspense>
+      )} />
+      <Route path="/lab/projects/:slug" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <ProjectDetailPage />
+        </Suspense>
+      )} />
+      <Route path="/lab/tech-stack" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <TechStackPage />
+        </Suspense>
+      )} />
+      <Route path="/resources" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <ResourcesPage />
+        </Suspense>
+      )} />
+      <Route path="/resources/playbooks" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <PlaybooksPage />
+        </Suspense>
+      )} />
+      <Route path="/resources/playbooks/:slug" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <PlaybookDetailPage />
+        </Suspense>
+      )} />
+      <Route path="/resources/templates" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <TemplatesPage />
+        </Suspense>
+      )} />
+      <Route path="/resources/templates/:slug" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <TemplateDetailPage />
+        </Suspense>
+      )} />
+      <Route path="/resources/skills-matrix" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <SkillsMatrixPage />
+        </Suspense>
+      )} />
+      <Route path="/search" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <SearchPage />
+        </Suspense>
+      )} />
+      <Route path="/archive" render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <ArchivePage />
+        </Suspense>
+      )} />
+      <Route render={() => (
+        <Suspense fallback={<LoadingFallback />}>
+          <NotFoundPage />
+        </Suspense>
+      )} />
     </Switch>
   );
 }
