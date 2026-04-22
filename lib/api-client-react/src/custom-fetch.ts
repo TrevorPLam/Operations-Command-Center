@@ -17,6 +17,7 @@ const DEFAULT_JSON_ACCEPT = "application/json, application/problem+json";
 
 let _baseUrl: string | null = null;
 let _authTokenGetter: AuthTokenGetter | null = null;
+let _errorCallback: ((error: ApiError) => void) | null = null;
 
 /**
  * Set a base URL that is prepended to every relative request URL
@@ -42,6 +43,17 @@ export function setBaseUrl(url: string | null): void {
  */
 export function setAuthTokenGetter(getter: AuthTokenGetter | null): void {
   _authTokenGetter = getter;
+}
+
+/**
+ * Register a callback that is invoked when an API error occurs.
+ * This allows the consuming application to handle errors globally,
+ * such as displaying toast notifications.
+ *
+ * Pass `null` to clear the callback.
+ */
+export function setErrorCallback(callback: ((error: ApiError) => void) | null): void {
+  _errorCallback = callback;
 }
 
 function isRequest(input: RequestInfo | URL): input is Request {
@@ -364,7 +376,11 @@ export async function customFetch<T = unknown>(
 
   if (!response.ok) {
     const errorData = await parseErrorBody(response, method);
-    throw new ApiError(response, errorData, requestInfo);
+    const error = new ApiError(response, errorData, requestInfo);
+    if (_errorCallback) {
+      _errorCallback(error);
+    }
+    throw error;
   }
 
   return (await parseSuccessBody(response, responseType, requestInfo)) as T;

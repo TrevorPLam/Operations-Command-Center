@@ -1,7 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageMeta } from "@/components/common/PageMeta";
-import { templates } from "@/data/templates";
+import { useGetTemplates } from "@workspace/api-client-react/generated/api";
 import { Link } from "wouter";
 import { Download, FileSpreadsheet, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,17 +14,51 @@ const ICON = {
 };
 
 export function TemplatesPage() {
+  const { data: templates, isLoading, error } = useGetTemplates();
+
+  if (isLoading) {
+    return (
+      <>
+        <PageMeta title="Templates" description="Downloadable operational artifacts." />
+        <Header
+          title="Templates"
+          subtitle="Downloadable artifacts built from real engagements."
+          trailingCrumb="Templates"
+        />
+        <PageContainer>
+          <div className="text-center text-muted-foreground">Loading templates...</div>
+        </PageContainer>
+      </>
+    );
+  }
+
+  if (error) {
+    return (
+      <>
+        <PageMeta title="Templates" description="Downloadable operational artifacts." />
+        <Header
+          title="Templates"
+          subtitle="Downloadable artifacts built from real engagements."
+          trailingCrumb="Templates"
+        />
+        <PageContainer>
+          <div className="text-center text-destructive">Failed to load templates. Please try again later.</div>
+        </PageContainer>
+      </>
+    );
+  }
+
   return (
     <>
-      <PageMeta title="Templates" description="Downloadable spreadsheets and docs you can use this week." />
+      <PageMeta title="Templates" description="Downloadable operational artifacts." />
       <Header
         title="Templates"
-        subtitle="Free, battle-tested templates. Each one was sharpened in a real engagement."
+        subtitle="Downloadable artifacts built from real engagements."
         trailingCrumb="Templates"
       />
       <PageContainer>
         <div className="grid gap-4 md:grid-cols-3">
-          {templates.map((t) => {
+          {templates?.map((t) => {
             const Icon = ICON[t.format];
             return (
               <div key={t.id} className="rounded-lg border border-card-border bg-card p-6">

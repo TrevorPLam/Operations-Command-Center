@@ -8,3 +8,165 @@
 export interface HealthStatus {
   status: string;
 }
+
+export type ErrorDetails = { [key: string]: unknown };
+
+export interface Error {
+  error: string;
+  details?: ErrorDetails;
+}
+
+export interface Capability {
+  id: string;
+  slug: string;
+  title: string;
+  short_description?: string;
+  overview?: string;
+  icon?: string;
+  kpis?: string;
+  related_skills?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InsertCapability {
+  slug: string;
+  title: string;
+  short_description?: string;
+  overview?: string;
+  icon?: string;
+  kpis?: string;
+  related_skills?: string;
+}
+
+export interface Case {
+  id: string;
+  slug: string;
+  title: string;
+  company?: string;
+  date?: string;
+  short_description?: string;
+  context?: string;
+  approach?: string;
+  implementation?: string;
+  metrics?: string;
+  capabilities_used?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InsertCase {
+  slug: string;
+  title: string;
+  company?: string;
+  date?: string;
+  short_description?: string;
+  context?: string;
+  approach?: string;
+  implementation?: string;
+  metrics?: string;
+  capabilities_used?: string;
+}
+
+export interface LearningLog {
+  id: string;
+  slug: string;
+  title: string;
+  date?: string;
+  tags?: string;
+  excerpt?: string;
+  content?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InsertLearningLog {
+  slug: string;
+  title: string;
+  date?: string;
+  tags?: string;
+  excerpt?: string;
+  content?: string;
+}
+
+export interface Project {
+  id: string;
+  slug: string;
+  title: string;
+  status?: string;
+  date?: string;
+  overview?: string;
+  role?: string;
+  outcomes?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InsertProject {
+  slug: string;
+  title: string;
+  status?: string;
+  date?: string;
+  overview?: string;
+  role?: string;
+  outcomes?: string;
+}
+
+export interface Playbook {
+  id: string;
+  slug: string;
+  title: string;
+  description?: string;
+  type?: string;
+  read_time?: string;
+  content?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InsertPlaybook {
+  slug: string;
+  title: string;
+  description?: string;
+  type?: string;
+  read_time?: string;
+  content?: string;
+}
+
+export interface Template {
+  id: string;
+  slug: string;
+  title: string;
+  description?: string;
+  format?: string;
+  file_size?: string;
+  download_url?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InsertTemplate {
+  slug: string;
+  title: string;
+  description?: string;
+  format?: string;
+  file_size?: string;
+  download_url?: string;
+}
+
+export interface Skill {
+  id: string;
+  name: string;
+  category: string;
+  proficiency?: number;
+  context?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InsertSkill {
+  name: string;
+  category: string;
+  proficiency?: number;
+  context?: string;
+}

@@ -1,7 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageMeta } from "@/components/common/PageMeta";
-import { cases } from "@/data/cases";
+import { useGetCases } from "@workspace/api-client-react/generated/api";
 import { Link } from "wouter";
 import { useState } from "react";
 import { ArrowRight, Grid3x3, List } from "lucide-react";
@@ -10,6 +10,37 @@ import { cn } from "@/lib/utils";
 
 export function CasesPage() {
   const [view, setView] = useState<"cards" | "table">("cards");
+  const { data: cases, isLoading, error } = useGetCases();
+
+  if (isLoading) {
+    return (
+      <>
+        <PageMeta title="Case Studies" description="Operational transformation stories with measurable outcomes." />
+        <Header
+          title="Case Studies"
+          subtitle="Deep-dive operational transformations. Real companies, real metrics, real before-and-after."
+        />
+        <PageContainer>
+          <div className="text-center text-muted-foreground">Loading case studies...</div>
+        </PageContainer>
+      </>
+    );
+  }
+
+  if (error) {
+    return (
+      <>
+        <PageMeta title="Case Studies" description="Operational transformation stories with measurable outcomes." />
+        <Header
+          title="Case Studies"
+          subtitle="Deep-dive operational transformations. Real companies, real metrics, real before-and-after."
+        />
+        <PageContainer>
+          <div className="text-center text-destructive">Failed to load case studies. Please try again later.</div>
+        </PageContainer>
+      </>
+    );
+  }
 
   return (
     <>
@@ -39,7 +70,7 @@ export function CasesPage() {
       <PageContainer>
         {view === "cards" ? (
           <div className="grid gap-4 md:grid-cols-2">
-            {cases.map((c) => (
+            {cases?.map((c) => (
               <Link key={c.id} href={`/cases/${c.slug}`} className="group block rounded-lg border border-card-border bg-card p-6 hover-elevate">
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-mono text-[10px] uppercase tracking-wider text-primary">
@@ -78,7 +109,7 @@ export function CasesPage() {
                 </tr>
               </thead>
               <tbody>
-                {cases.map((c) => (
+                {cases?.map((c) => (
                   <tr key={c.id} className="border-b border-card-border last:border-0 hover:bg-muted/30">
                     <td className="px-4 py-3 font-medium">{c.company}</td>
                     <td className="px-4 py-3 text-muted-foreground">{c.title}</td>

@@ -47,3 +47,13 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Environment
+.env
+
+# Windsurf
+.windsurf/
+
+# Temporary files
+%TEMP%/
+TODO.md

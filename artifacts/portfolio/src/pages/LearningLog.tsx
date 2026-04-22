@@ -1,19 +1,52 @@
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageMeta } from "@/components/common/PageMeta";
-import { learningLogs } from "@/data/learning-logs";
+import { useGetLearningLogs } from "@workspace/api-client-react/generated/api";
 import { Link } from "wouter";
 import { useState, useMemo } from "react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 export function LearningLogPage() {
+  const { data: learningLogs, isLoading, error } = useGetLearningLogs();
   const allTags = useMemo(
-    () => Array.from(new Set(learningLogs.flatMap((l) => l.tags))).sort(),
-    []
+    () => Array.from(new Set(learningLogs?.flatMap((l) => l.tags) || [])).sort(),
+    [learningLogs]
   );
   const [active, setActive] = useState<string | null>(null);
-  const filtered = active ? learningLogs.filter((l) => l.tags.includes(active)) : learningLogs;
+  const filtered = active ? learningLogs?.filter((l) => l.tags.includes(active)) : learningLogs;
+
+  if (isLoading) {
+    return (
+      <>
+        <PageMeta title="Learning Log" description="Field notes on operations, leadership, and execution." />
+        <Header
+          title="Learning Log"
+          subtitle="Short essays on operations, leadership, and the small bets that compound."
+          trailingCrumb="Learning Log"
+        />
+        <PageContainer>
+          <div className="text-center text-muted-foreground">Loading learning logs...</div>
+        </PageContainer>
+      </>
+    );
+  }
+
+  if (error) {
+    return (
+      <>
+        <PageMeta title="Learning Log" description="Field notes on operations, leadership, and execution." />
+        <Header
+          title="Learning Log"
+          subtitle="Short essays on operations, leadership, and the small bets that compound."
+          trailingCrumb="Learning Log"
+        />
+        <PageContainer>
+          <div className="text-center text-destructive">Failed to load learning logs. Please try again later.</div>
+        </PageContainer>
+      </>
+    );
+  }
 
   return (
     <>

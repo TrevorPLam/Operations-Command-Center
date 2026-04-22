@@ -14,3 +14,632 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns an array of all capabilities
+ * @summary List all capabilities
+ */
+export const GetCapabilitiesResponseItem = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  short_description: zod.string().optional(),
+  overview: zod.string().optional(),
+  icon: zod.string().optional(),
+  kpis: zod.string().optional(),
+  related_skills: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+export const GetCapabilitiesResponse = zod.array(GetCapabilitiesResponseItem);
+
+/**
+ * Creates a new capability
+ * @summary Create new capability
+ */
+export const CreateCapabilityBody = zod.object({
+  slug: zod.string(),
+  title: zod.string(),
+  short_description: zod.string().optional(),
+  overview: zod.string().optional(),
+  icon: zod.string().optional(),
+  kpis: zod.string().optional(),
+  related_skills: zod.string().optional(),
+});
+
+/**
+ * Returns a single capability by slug
+ * @summary Get capability by slug
+ */
+export const GetCapabilityBySlugParams = zod.object({
+  slug: zod.coerce.string(),
+});
+
+export const GetCapabilityBySlugResponse = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  short_description: zod.string().optional(),
+  overview: zod.string().optional(),
+  icon: zod.string().optional(),
+  kpis: zod.string().optional(),
+  related_skills: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Updates an existing capability by id
+ * @summary Update capability
+ */
+export const UpdateCapabilityParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdateCapabilityBody = zod.object({
+  slug: zod.string(),
+  title: zod.string(),
+  short_description: zod.string().optional(),
+  overview: zod.string().optional(),
+  icon: zod.string().optional(),
+  kpis: zod.string().optional(),
+  related_skills: zod.string().optional(),
+});
+
+export const UpdateCapabilityResponse = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  short_description: zod.string().optional(),
+  overview: zod.string().optional(),
+  icon: zod.string().optional(),
+  kpis: zod.string().optional(),
+  related_skills: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Deletes a capability by id
+ * @summary Delete capability
+ */
+export const DeleteCapabilityParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+/**
+ * Returns an array of all cases
+ * @summary List all cases
+ */
+export const GetCasesResponseItem = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  company: zod.string().optional(),
+  date: zod.string().optional(),
+  short_description: zod.string().optional(),
+  context: zod.string().optional(),
+  approach: zod.string().optional(),
+  implementation: zod.string().optional(),
+  metrics: zod.string().optional(),
+  capabilities_used: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+export const GetCasesResponse = zod.array(GetCasesResponseItem);
+
+/**
+ * Creates a new case
+ * @summary Create new case
+ */
+export const CreateCaseBody = zod.object({
+  slug: zod.string(),
+  title: zod.string(),
+  company: zod.string().optional(),
+  date: zod.string().optional(),
+  short_description: zod.string().optional(),
+  context: zod.string().optional(),
+  approach: zod.string().optional(),
+  implementation: zod.string().optional(),
+  metrics: zod.string().optional(),
+  capabilities_used: zod.string().optional(),
+});
+
+/**
+ * Returns a single case by slug
+ * @summary Get case by slug
+ */
+export const GetCaseBySlugParams = zod.object({
+  slug: zod.coerce.string(),
+});
+
+export const GetCaseBySlugResponse = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  company: zod.string().optional(),
+  date: zod.string().optional(),
+  short_description: zod.string().optional(),
+  context: zod.string().optional(),
+  approach: zod.string().optional(),
+  implementation: zod.string().optional(),
+  metrics: zod.string().optional(),
+  capabilities_used: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Updates an existing case by id
+ * @summary Update case
+ */
+export const UpdateCaseParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdateCaseBody = zod.object({
+  slug: zod.string(),
+  title: zod.string(),
+  company: zod.string().optional(),
+  date: zod.string().optional(),
+  short_description: zod.string().optional(),
+  context: zod.string().optional(),
+  approach: zod.string().optional(),
+  implementation: zod.string().optional(),
+  metrics: zod.string().optional(),
+  capabilities_used: zod.string().optional(),
+});
+
+export const UpdateCaseResponse = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  company: zod.string().optional(),
+  date: zod.string().optional(),
+  short_description: zod.string().optional(),
+  context: zod.string().optional(),
+  approach: zod.string().optional(),
+  implementation: zod.string().optional(),
+  metrics: zod.string().optional(),
+  capabilities_used: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Deletes a case by id
+ * @summary Delete case
+ */
+export const DeleteCaseParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+/**
+ * Returns an array of all learning logs
+ * @summary List all learning logs
+ */
+export const GetLearningLogsResponseItem = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  date: zod.string().optional(),
+  tags: zod.string().optional(),
+  excerpt: zod.string().optional(),
+  content: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+export const GetLearningLogsResponse = zod.array(GetLearningLogsResponseItem);
+
+/**
+ * Creates a new learning log
+ * @summary Create new learning log
+ */
+export const CreateLearningLogBody = zod.object({
+  slug: zod.string(),
+  title: zod.string(),
+  date: zod.string().optional(),
+  tags: zod.string().optional(),
+  excerpt: zod.string().optional(),
+  content: zod.string().optional(),
+});
+
+/**
+ * Returns a single learning log by slug
+ * @summary Get learning log by slug
+ */
+export const GetLearningLogBySlugParams = zod.object({
+  slug: zod.coerce.string(),
+});
+
+export const GetLearningLogBySlugResponse = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  date: zod.string().optional(),
+  tags: zod.string().optional(),
+  excerpt: zod.string().optional(),
+  content: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Updates an existing learning log by id
+ * @summary Update learning log
+ */
+export const UpdateLearningLogParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdateLearningLogBody = zod.object({
+  slug: zod.string(),
+  title: zod.string(),
+  date: zod.string().optional(),
+  tags: zod.string().optional(),
+  excerpt: zod.string().optional(),
+  content: zod.string().optional(),
+});
+
+export const UpdateLearningLogResponse = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  date: zod.string().optional(),
+  tags: zod.string().optional(),
+  excerpt: zod.string().optional(),
+  content: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Deletes a learning log by id
+ * @summary Delete learning log
+ */
+export const DeleteLearningLogParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+/**
+ * Returns an array of all projects
+ * @summary List all projects
+ */
+export const GetProjectsResponseItem = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  status: zod.string().optional(),
+  date: zod.string().optional(),
+  overview: zod.string().optional(),
+  role: zod.string().optional(),
+  outcomes: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+export const GetProjectsResponse = zod.array(GetProjectsResponseItem);
+
+/**
+ * Creates a new project
+ * @summary Create new project
+ */
+export const CreateProjectBody = zod.object({
+  slug: zod.string(),
+  title: zod.string(),
+  status: zod.string().optional(),
+  date: zod.string().optional(),
+  overview: zod.string().optional(),
+  role: zod.string().optional(),
+  outcomes: zod.string().optional(),
+});
+
+/**
+ * Returns a single project by slug
+ * @summary Get project by slug
+ */
+export const GetProjectBySlugParams = zod.object({
+  slug: zod.coerce.string(),
+});
+
+export const GetProjectBySlugResponse = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  status: zod.string().optional(),
+  date: zod.string().optional(),
+  overview: zod.string().optional(),
+  role: zod.string().optional(),
+  outcomes: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Updates an existing project by id
+ * @summary Update project
+ */
+export const UpdateProjectParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdateProjectBody = zod.object({
+  slug: zod.string(),
+  title: zod.string(),
+  status: zod.string().optional(),
+  date: zod.string().optional(),
+  overview: zod.string().optional(),
+  role: zod.string().optional(),
+  outcomes: zod.string().optional(),
+});
+
+export const UpdateProjectResponse = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  status: zod.string().optional(),
+  date: zod.string().optional(),
+  overview: zod.string().optional(),
+  role: zod.string().optional(),
+  outcomes: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Deletes a project by id
+ * @summary Delete project
+ */
+export const DeleteProjectParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+/**
+ * Returns an array of all playbooks
+ * @summary List all playbooks
+ */
+export const GetPlaybooksResponseItem = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  description: zod.string().optional(),
+  type: zod.string().optional(),
+  read_time: zod.string().optional(),
+  content: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+export const GetPlaybooksResponse = zod.array(GetPlaybooksResponseItem);
+
+/**
+ * Creates a new playbook
+ * @summary Create new playbook
+ */
+export const CreatePlaybookBody = zod.object({
+  slug: zod.string(),
+  title: zod.string(),
+  description: zod.string().optional(),
+  type: zod.string().optional(),
+  read_time: zod.string().optional(),
+  content: zod.string().optional(),
+});
+
+/**
+ * Returns a single playbook by slug
+ * @summary Get playbook by slug
+ */
+export const GetPlaybookBySlugParams = zod.object({
+  slug: zod.coerce.string(),
+});
+
+export const GetPlaybookBySlugResponse = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  description: zod.string().optional(),
+  type: zod.string().optional(),
+  read_time: zod.string().optional(),
+  content: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Updates an existing playbook by id
+ * @summary Update playbook
+ */
+export const UpdatePlaybookParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdatePlaybookBody = zod.object({
+  slug: zod.string(),
+  title: zod.string(),
+  description: zod.string().optional(),
+  type: zod.string().optional(),
+  read_time: zod.string().optional(),
+  content: zod.string().optional(),
+});
+
+export const UpdatePlaybookResponse = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  description: zod.string().optional(),
+  type: zod.string().optional(),
+  read_time: zod.string().optional(),
+  content: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Deletes a playbook by id
+ * @summary Delete playbook
+ */
+export const DeletePlaybookParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+/**
+ * Returns an array of all templates
+ * @summary List all templates
+ */
+export const GetTemplatesResponseItem = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  description: zod.string().optional(),
+  format: zod.string().optional(),
+  file_size: zod.string().optional(),
+  download_url: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+export const GetTemplatesResponse = zod.array(GetTemplatesResponseItem);
+
+/**
+ * Creates a new template
+ * @summary Create new template
+ */
+export const CreateTemplateBody = zod.object({
+  slug: zod.string(),
+  title: zod.string(),
+  description: zod.string().optional(),
+  format: zod.string().optional(),
+  file_size: zod.string().optional(),
+  download_url: zod.string().optional(),
+});
+
+/**
+ * Returns a single template by slug
+ * @summary Get template by slug
+ */
+export const GetTemplateBySlugParams = zod.object({
+  slug: zod.coerce.string(),
+});
+
+export const GetTemplateBySlugResponse = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  description: zod.string().optional(),
+  format: zod.string().optional(),
+  file_size: zod.string().optional(),
+  download_url: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Updates an existing template by id
+ * @summary Update template
+ */
+export const UpdateTemplateParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdateTemplateBody = zod.object({
+  slug: zod.string(),
+  title: zod.string(),
+  description: zod.string().optional(),
+  format: zod.string().optional(),
+  file_size: zod.string().optional(),
+  download_url: zod.string().optional(),
+});
+
+export const UpdateTemplateResponse = zod.object({
+  id: zod.string(),
+  slug: zod.string(),
+  title: zod.string(),
+  description: zod.string().optional(),
+  format: zod.string().optional(),
+  file_size: zod.string().optional(),
+  download_url: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Deletes a template by id
+ * @summary Delete template
+ */
+export const DeleteTemplateParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+/**
+ * Returns an array of all skills
+ * @summary List all skills
+ */
+export const GetSkillsResponseItem = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  category: zod.string(),
+  proficiency: zod.number().optional(),
+  context: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+export const GetSkillsResponse = zod.array(GetSkillsResponseItem);
+
+/**
+ * Creates a new skill
+ * @summary Create new skill
+ */
+export const CreateSkillBody = zod.object({
+  name: zod.string(),
+  category: zod.string(),
+  proficiency: zod.number().optional(),
+  context: zod.string().optional(),
+});
+
+/**
+ * Returns a single skill by id
+ * @summary Get skill by id
+ */
+export const GetSkillByIdParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const GetSkillByIdResponse = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  category: zod.string(),
+  proficiency: zod.number().optional(),
+  context: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Updates an existing skill by id
+ * @summary Update skill
+ */
+export const UpdateSkillParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdateSkillBody = zod.object({
+  name: zod.string(),
+  category: zod.string(),
+  proficiency: zod.number().optional(),
+  context: zod.string().optional(),
+});
+
+export const UpdateSkillResponse = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  category: zod.string(),
+  proficiency: zod.number().optional(),
+  context: zod.string().optional(),
+  created_at: zod.coerce.date(),
+  updated_at: zod.coerce.date(),
+});
+
+/**
+ * Deletes a skill by id
+ * @summary Delete skill
+ */
+export const DeleteSkillParams = zod.object({
+  id: zod.coerce.string(),
+});

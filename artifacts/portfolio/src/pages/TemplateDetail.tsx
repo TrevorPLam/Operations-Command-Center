@@ -1,5 +1,5 @@
 import { useRoute } from "wouter";
-import { templates } from "@/data/templates";
+import { useGetTemplateBySlug } from "@workspace/api-client-react/generated/api";
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageMeta } from "@/components/common/PageMeta";
@@ -10,8 +10,23 @@ import { NotFoundPage } from "./not-found";
 
 export function TemplateDetailPage() {
   const [, params] = useRoute("/resources/templates/:slug");
-  const t = templates.find((x) => x.slug === params?.slug);
-  if (!t) return <NotFoundPage />;
+  const { data: t, isLoading, error } = useGetTemplateBySlug(params?.slug || "");
+
+  if (isLoading) {
+    return (
+      <>
+        <PageMeta title="Loading..." description="Loading template details." />
+        <Header title="Templates" subtitle="Loading..." />
+        <PageContainer>
+          <div className="text-center text-muted-foreground">Loading template details...</div>
+        </PageContainer>
+      </>
+    );
+  }
+
+  if (error || !t) {
+    return <NotFoundPage />;
+  }
 
   return (
     <>

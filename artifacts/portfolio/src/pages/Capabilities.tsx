@@ -1,7 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageMeta } from "@/components/common/PageMeta";
-import { capabilities } from "@/data/capabilities";
+import { useGetCapabilities } from "@workspace/api-client-react/generated/api";
 import { Link } from "wouter";
 import { ArrowRight, LineChart, Users, Server, Activity, Target } from "lucide-react";
 
@@ -10,6 +10,38 @@ const ICON_MAP: Record<string, typeof LineChart> = {
 };
 
 export function CapabilitiesPage() {
+  const { data: capabilities, isLoading, error } = useGetCapabilities();
+
+  if (isLoading) {
+    return (
+      <>
+        <PageMeta title="Capabilities" description="Core capability areas: operations, HR/payroll, financial, customer, and systems." />
+        <Header
+          title="Capabilities"
+          subtitle="Five core areas where I deliver measurable, repeatable operational results."
+        />
+        <PageContainer>
+          <div className="text-center text-muted-foreground">Loading capabilities...</div>
+        </PageContainer>
+      </>
+    );
+  }
+
+  if (error) {
+    return (
+      <>
+        <PageMeta title="Capabilities" description="Core capability areas: operations, HR/payroll, financial, customer, and systems." />
+        <Header
+          title="Capabilities"
+          subtitle="Five core areas where I deliver measurable, repeatable operational results."
+        />
+        <PageContainer>
+          <div className="text-center text-destructive">Failed to load capabilities. Please try again later.</div>
+        </PageContainer>
+      </>
+    );
+  }
+
   return (
     <>
       <PageMeta title="Capabilities" description="Core capability areas: operations, HR/payroll, financial, customer, and systems." />
@@ -19,7 +51,7 @@ export function CapabilitiesPage() {
       />
       <PageContainer>
         <div className="grid gap-4 sm:grid-cols-2">
-          {capabilities.map((cap) => {
+          {capabilities?.map((cap) => {
             const Icon = ICON_MAP[cap.icon] || Activity;
             return (
               <Link key={cap.id} href={`/capabilities/${cap.slug}`} className="group block rounded-lg border border-card-border bg-card p-6 transition-all hover-elevate">

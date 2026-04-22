@@ -1,5 +1,5 @@
 import { useRoute } from "wouter";
-import { projects } from "@/data/projects";
+import { useGetProjectBySlug } from "@workspace/api-client-react/generated/api";
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageMeta } from "@/components/common/PageMeta";
@@ -9,8 +9,23 @@ import { NotFoundPage } from "./not-found";
 
 export function ProjectDetailPage() {
   const [, params] = useRoute("/lab/projects/:slug");
-  const p = projects.find((x) => x.slug === params?.slug);
-  if (!p) return <NotFoundPage />;
+  const { data: p, isLoading, error } = useGetProjectBySlug(params?.slug || "");
+
+  if (isLoading) {
+    return (
+      <>
+        <PageMeta title="Loading..." description="Loading project details." />
+        <Header title="Projects" subtitle="Loading..." />
+        <PageContainer>
+          <div className="text-center text-muted-foreground">Loading project details...</div>
+        </PageContainer>
+      </>
+    );
+  }
+
+  if (error || !p) {
+    return <NotFoundPage />;
+  }
 
   return (
     <>

@@ -1,6 +1,5 @@
 import { useRoute, Link } from "wouter";
-import { cases } from "@/data/cases";
-import { capabilities } from "@/data/capabilities";
+import { useGetCaseBySlug, useGetCapabilities } from "@workspace/api-client-react/generated/api";
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageMeta } from "@/components/common/PageMeta";
@@ -15,10 +14,26 @@ import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recha
 
 export function CaseDetailPage() {
   const [, params] = useRoute("/cases/:slug");
-  const c = cases.find((x) => x.slug === params?.slug);
-  if (!c) return <NotFoundPage />;
+  const { data: c, isLoading: caseLoading, error: caseError } = useGetCaseBySlug(params?.slug || "");
+  const { data: capabilities } = useGetCapabilities();
 
-  const usedCaps = capabilities.filter((cap) => c.capabilitiesUsed.includes(cap.slug));
+  if (caseLoading) {
+    return (
+      <>
+        <PageMeta title="Loading..." description="Loading case study details." />
+        <Header title="Case Studies" subtitle="Loading..." />
+        <PageContainer>
+          <div className="text-center text-muted-foreground">Loading case study details...</div>
+        </PageContainer>
+      </>
+    );
+  }
+
+  if (caseError || !c) {
+    return <NotFoundPage />;
+  }
+
+  const usedCaps = capabilities?.filter((cap) => c.capabilitiesUsed?.includes(cap.slug)) || [];
 
   // Synthetic before/after for visualization based on metrics
   const chartData = c.metrics.map((m) => ({

@@ -6,4 +6,20 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./capability";
+export * from "./case";
+export * from "./error";
+export * from "./errorDetails";
 export * from "./healthStatus";
+export * from "./insertCapability";
+export * from "./insertCase";
+export * from "./insertLearningLog";
+export * from "./insertPlaybook";
+export * from "./insertProject";
+export * from "./insertSkill";
+export * from "./insertTemplate";
+export * from "./learningLog";
+export * from "./playbook";
+export * from "./project";
+export * from "./skill";
+export * from "./template";

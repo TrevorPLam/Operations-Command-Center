@@ -5,6 +5,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
+import { ErrorBoundary } from "@/components/common/ErrorBoundary";
+import { setBaseUrl, setErrorCallback, ApiError } from "@workspace/api-client-react/custom-fetch";
+import { toast } from "@/hooks/use-toast";
 
 import { DashboardPage } from "@/pages/Dashboard";
 import { CapabilitiesPage } from "@/pages/Capabilities";
@@ -29,6 +32,40 @@ import { ArchivePage } from "@/pages/Archive";
 import { NotFoundPage } from "@/pages/not-found";
 
 const queryClient = new QueryClient();
+
+// Configure API base URL
+setBaseUrl(import.meta.env.VITE_API_BASE_URL || "http://localhost:3001");
+
+// Register error callback for API errors
+setErrorCallback((error: ApiError) => {
+  console.error("API error:", error);
+
+  if (error.status === 404) {
+    toast({
+      title: "Not found",
+      description: "The requested resource could not be found.",
+      variant: "destructive",
+    });
+  } else if (error.status >= 500) {
+    toast({
+      title: "Server error",
+      description: "An error occurred on the server. Please try again later.",
+      variant: "destructive",
+    });
+  } else if (error.status === 0 || error.message.includes("fetch")) {
+    toast({
+      title: "Connection error",
+      description: "Unable to connect to the server. Please check your connection.",
+      variant: "destructive",
+    });
+  } else {
+    toast({
+      title: "Error",
+      description: error.message || "An unexpected error occurred.",
+      variant: "destructive",
+    });
+  }
+});
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -83,20 +120,22 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-        <TooltipProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-            <ScrollToTop />
-            <CommandKListener />
-            <DashboardLayout>
-              <Router />
-            </DashboardLayout>
-          </WouterRouter>
-          <Toaster />
-        </TooltipProvider>
-      </ThemeProvider>
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          <TooltipProvider>
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <ScrollToTop />
+              <CommandKListener />
+              <DashboardLayout>
+                <Router />
+              </DashboardLayout>
+            </WouterRouter>
+            <Toaster />
+          </TooltipProvider>
+        </ThemeProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
 

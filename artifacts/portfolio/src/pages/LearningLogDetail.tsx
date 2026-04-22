@@ -1,5 +1,5 @@
 import { useRoute } from "wouter";
-import { learningLogs } from "@/data/learning-logs";
+import { useGetLearningLogBySlug } from "@workspace/api-client-react/generated/api";
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageMeta } from "@/components/common/PageMeta";
@@ -8,8 +8,23 @@ import { NotFoundPage } from "./not-found";
 
 export function LearningLogDetailPage() {
   const [, params] = useRoute("/lab/learning-log/:slug");
-  const entry = learningLogs.find((l) => l.slug === params?.slug);
-  if (!entry) return <NotFoundPage />;
+  const { data: entry, isLoading, error } = useGetLearningLogBySlug(params?.slug || "");
+
+  if (isLoading) {
+    return (
+      <>
+        <PageMeta title="Loading..." description="Loading learning log details." />
+        <Header title="Learning Log" subtitle="Loading..." />
+        <PageContainer>
+          <div className="text-center text-muted-foreground">Loading learning log details...</div>
+        </PageContainer>
+      </>
+    );
+  }
+
+  if (error || !entry) {
+    return <NotFoundPage />;
+  }
 
   return (
     <>

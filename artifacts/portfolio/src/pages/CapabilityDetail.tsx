@@ -1,6 +1,5 @@
 import { useRoute, Link } from "wouter";
-import { capabilities } from "@/data/capabilities";
-import { cases } from "@/data/cases";
+import { useGetCapabilityBySlug, useGetCases } from "@workspace/api-client-react/generated/api";
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageMeta } from "@/components/common/PageMeta";
@@ -13,10 +12,26 @@ import { NotFoundPage } from "./not-found";
 
 export function CapabilityDetailPage() {
   const [, params] = useRoute("/capabilities/:slug");
-  const cap = capabilities.find((c) => c.slug === params?.slug);
-  if (!cap) return <NotFoundPage />;
+  const { data: cap, isLoading: capLoading, error: capError } = useGetCapabilityBySlug(params?.slug || "");
+  const { data: cases } = useGetCases();
 
-  const related = cases.filter((c) => c.capabilitiesUsed.includes(cap.slug));
+  if (capLoading) {
+    return (
+      <>
+        <PageMeta title="Loading..." description="Loading capability details." />
+        <Header title="Capabilities" subtitle="Loading..." />
+        <PageContainer>
+          <div className="text-center text-muted-foreground">Loading capability details...</div>
+        </PageContainer>
+      </>
+    );
+  }
+
+  if (capError || !cap) {
+    return <NotFoundPage />;
+  }
+
+  const related = cases?.filter((c) => c.capabilitiesUsed?.includes(cap.slug)) || [];
 
   return (
     <>
