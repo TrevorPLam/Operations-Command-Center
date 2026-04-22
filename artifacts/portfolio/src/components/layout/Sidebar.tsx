@@ -153,7 +153,8 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           </Button>
           <Button
             variant="outline"
-            size="icon"
+            size="default"
+            className="w-11 h-11 p-0"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             aria-label="Toggle theme"
           >

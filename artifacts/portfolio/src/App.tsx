@@ -1,35 +1,37 @@
 import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { ErrorBoundary } from "@/components/common/ErrorBoundary";
+import { LoadingFallback } from "@/components/common/LoadingFallback";
 import { setBaseUrl, setErrorCallback, ApiError } from "@workspace/api-client-react/custom-fetch";
 import { toast } from "@/hooks/use-toast";
 
 import { DashboardPage } from "@/pages/Dashboard";
-import { CapabilitiesPage } from "@/pages/Capabilities";
-import { CapabilityDetailPage } from "@/pages/CapabilityDetail";
-import { CasesPage } from "@/pages/Cases";
-import { CaseDetailPage } from "@/pages/CaseDetail";
-import { ConnectPage } from "@/pages/Connect";
-import { LabPage } from "@/pages/Lab";
-import { LearningLogPage } from "@/pages/LearningLog";
-import { LearningLogDetailPage } from "@/pages/LearningLogDetail";
-import { ProjectsPage } from "@/pages/Projects";
-import { ProjectDetailPage } from "@/pages/ProjectDetail";
-import { TechStackPage } from "@/pages/TechStack";
-import { ResourcesPage } from "@/pages/Resources";
-import { PlaybooksPage } from "@/pages/Playbooks";
-import { PlaybookDetailPage } from "@/pages/PlaybookDetail";
-import { TemplatesPage } from "@/pages/Templates";
-import { TemplateDetailPage } from "@/pages/TemplateDetail";
-import { SkillsMatrixPage } from "@/pages/SkillsMatrix";
-import { SearchPage } from "@/pages/Search";
-import { ArchivePage } from "@/pages/Archive";
-import { NotFoundPage } from "@/pages/not-found";
+
+const CapabilitiesPage = lazy(() => import("@/pages/Capabilities").then(m => ({ default: m.CapabilitiesPage })));
+const CapabilityDetailPage = lazy(() => import("@/pages/CapabilityDetail").then(m => ({ default: m.CapabilityDetailPage })));
+const CasesPage = lazy(() => import("@/pages/Cases").then(m => ({ default: m.CasesPage })));
+const CaseDetailPage = lazy(() => import("@/pages/CaseDetail").then(m => ({ default: m.CaseDetailPage })));
+const ConnectPage = lazy(() => import("@/pages/Connect").then(m => ({ default: m.ConnectPage })));
+const LabPage = lazy(() => import("@/pages/Lab").then(m => ({ default: m.LabPage })));
+const LearningLogPage = lazy(() => import("@/pages/LearningLog").then(m => ({ default: m.LearningLogPage })));
+const LearningLogDetailPage = lazy(() => import("@/pages/LearningLogDetail").then(m => ({ default: m.LearningLogDetailPage })));
+const ProjectsPage = lazy(() => import("@/pages/Projects").then(m => ({ default: m.ProjectsPage })));
+const ProjectDetailPage = lazy(() => import("@/pages/ProjectDetail").then(m => ({ default: m.ProjectDetailPage })));
+const TechStackPage = lazy(() => import("@/pages/TechStack").then(m => ({ default: m.TechStackPage })));
+const ResourcesPage = lazy(() => import("@/pages/Resources").then(m => ({ default: m.ResourcesPage })));
+const PlaybooksPage = lazy(() => import("@/pages/Playbooks").then(m => ({ default: m.PlaybooksPage })));
+const PlaybookDetailPage = lazy(() => import("@/pages/PlaybookDetail").then(m => ({ default: m.PlaybookDetailPage })));
+const TemplatesPage = lazy(() => import("@/pages/Templates").then(m => ({ default: m.TemplatesPage })));
+const TemplateDetailPage = lazy(() => import("@/pages/TemplateDetail").then(m => ({ default: m.TemplateDetailPage })));
+const SkillsMatrixPage = lazy(() => import("@/pages/SkillsMatrix").then(m => ({ default: m.SkillsMatrixPage })));
+const SearchPage = lazy(() => import("@/pages/Search").then(m => ({ default: m.SearchPage })));
+const ArchivePage = lazy(() => import("@/pages/Archive").then(m => ({ default: m.ArchivePage })));
+const NotFoundPage = lazy(() => import("@/pages/not-found").then(m => ({ default: m.NotFoundPage })));
 
 const queryClient = new QueryClient();
 
@@ -94,26 +96,146 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={DashboardPage} />
-      <Route path="/capabilities" component={CapabilitiesPage} />
-      <Route path="/capabilities/:slug" component={CapabilityDetailPage} />
-      <Route path="/cases" component={CasesPage} />
-      <Route path="/cases/:slug" component={CaseDetailPage} />
-      <Route path="/connect" component={ConnectPage} />
-      <Route path="/lab" component={LabPage} />
-      <Route path="/lab/learning-log" component={LearningLogPage} />
-      <Route path="/lab/learning-log/:slug" component={LearningLogDetailPage} />
-      <Route path="/lab/projects" component={ProjectsPage} />
-      <Route path="/lab/projects/:slug" component={ProjectDetailPage} />
-      <Route path="/lab/tech-stack" component={TechStackPage} />
-      <Route path="/resources" component={ResourcesPage} />
-      <Route path="/resources/playbooks" component={PlaybooksPage} />
-      <Route path="/resources/playbooks/:slug" component={PlaybookDetailPage} />
-      <Route path="/resources/templates" component={TemplatesPage} />
-      <Route path="/resources/templates/:slug" component={TemplateDetailPage} />
-      <Route path="/resources/skills-matrix" component={SkillsMatrixPage} />
-      <Route path="/search" component={SearchPage} />
-      <Route path="/archive" component={ArchivePage} />
-      <Route component={NotFoundPage} />
+      <Route path="/capabilities">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <CapabilitiesPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/capabilities/:slug">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <CapabilityDetailPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/cases">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <CasesPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/cases/:slug">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <CaseDetailPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/connect">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <ConnectPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/lab">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <LabPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/lab/learning-log">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <LearningLogPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/lab/learning-log/:slug">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <LearningLogDetailPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/lab/projects">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <ProjectsPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/lab/projects/:slug">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <ProjectDetailPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/lab/tech-stack">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <TechStackPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/resources">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <ResourcesPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/resources/playbooks">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <PlaybooksPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/resources/playbooks/:slug">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <PlaybookDetailPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/resources/templates">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <TemplatesPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/resources/templates/:slug">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <TemplateDetailPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/resources/skills-matrix">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <SkillsMatrixPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/search">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <SearchPage />
+          </Suspense>
+        )}
+      </Route>
+      <Route path="/archive">
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <ArchivePage />
+          </Suspense>
+        )}
+      </Route>
+      <Route>
+        {(params) => (
+          <Suspense fallback={<LoadingFallback />}>
+            <NotFoundPage />
+          </Suspense>
+        )}
+      </Route>
     </Switch>
   );
 }
@@ -125,9 +247,15 @@ function App() {
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <TooltipProvider>
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md"
+              >
+                Skip to content
+              </a>
               <ScrollToTop />
               <CommandKListener />
-              <DashboardLayout>
+              <DashboardLayout id="main-content">
                 <Router />
               </DashboardLayout>
             </WouterRouter>

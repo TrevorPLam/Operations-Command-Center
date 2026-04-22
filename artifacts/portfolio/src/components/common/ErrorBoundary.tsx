@@ -40,7 +40,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </p>
             <button
               onClick={this.handleReset}
-              className="rounded-md bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90"
+              className="rounded-md bg-primary px-4 py-3 text-primary-foreground hover:bg-primary/90 min-h-[44px]"
             >
               Try again
             </button>
